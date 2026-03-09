@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="parent">
+        <div class="child1">
+            <div class="child1-1"></div>
+            <div class="child1-2"></div>
+            <div class="child1-3"></div>
+        </div>
+        <div class="child2">
+            <div class="child2-1">
+                <div class="child2-1-1"></div>
+                <div class="child2-1-2"></div>
+                <div class="child2-1-3"></div>
+            </div>
+            <div class="child2-2"></div>
+            <div class="child2-3"></div>
+        </div>
+        <div class="child3">
+            <div class="child3-1"></div>
+            <div class="child3-2"></div>
+            <div class="child3-3"></div>
+        </div>
+    </div>
+</body>
+<script>
+    const node = document.querySelector('.parent');
+    const dfs = (node) => { // 深度优先遍历
+        let stack = [node]
+        let ans = []
+        while(stack.length){
+            let item = stack.pop()
+            ans.push(item)
+            for(let i = item.children.length -1; i>=0;i--){
+                stack.push(item.children[i])
+            }
+        }
+        return ans
+    }
+    console.log(dfs(node));
+    
+</script>
+</html>
