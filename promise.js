@@ -1,5 +1,7 @@
 // Promise.resolve(value) 的作用是：
 // 创建一个已经成功（fulfilled）的 Promise,还可以将一个非 Promise 的值转换为 Promise 对象。
+// 如果 Promise.resolve(x) 的参数 x 本身就是一个 Promise，并且是同一个构造函数的 Promise，那么直接返回这个 Promise。这是promise的机制，其次，resolve的值传入then，可以作为默认参数传入
+//所以promise.resolve(1).then(console.log)会输出1
 const p = Promise.resolve(5)
 p.then(v => console.log(v)) // 输出: 5
 
@@ -24,15 +26,16 @@ Promise.resolve(thenable).then(console.log) // 输出: 'thenable resolved' 因�
 
 // Promise 自动扁平化是 Promise 的解析机制。
 
-// 当 Promise 的 resolve 或 then 返回值是 Promise 时，
+// 当 Promise 的  then 返回值是 Promise 时，
 // 新的 Promise 不会返回 Promise 嵌套结构，
-// 而是会自动等待这个 Promise 的结果，
+// 而是会自动等待这个 Promise 的结果，then 返回的 Promise 会等待 return 的 Promise 完成
+// 如果 then 返回的是 Promise，那么新的 Promise 会等待这个 Promise 的结果，并把它的 resolve 值传给下一个 then。
 // 并采用它的最终状态。
 
 // 因此 Promise < Promise < T >> 会自动变成 Promise < T >。
 
 Promise.resolve()
-    .then(() => 1)
+    .then(() => 1) 
     .then(2)
     .then(Promise.resolve(3))
     .then(console.log)
